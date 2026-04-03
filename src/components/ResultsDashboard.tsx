@@ -80,7 +80,19 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={onReset}><ArrowLeft className="w-4 h-4 mr-1" /> New Report</Button>
-          <Button onClick={handleDownloadPDF} className="gradient-primary border-0"><Download className="w-4 h-4 mr-1" /> Export</Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button className="gradient-primary border-0"><Download className="w-4 h-4 mr-1" /> Export</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={handleDownloadPDF}>
+                <FileText className="w-4 h-4 mr-2" /> Export as PDF
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleDownloadWord}>
+                <FileType className="w-4 h-4 mr-2" /> Export as Word
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 
