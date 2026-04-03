@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { UserInputs, RecommendationResult } from '@/lib/types';
-import { ArrowLeft, Download, AlertTriangle, Lightbulb, Layers, Rocket } from 'lucide-react';
+import { ArrowLeft, Download, AlertTriangle, Lightbulb, Layers, Rocket, FileText, FileType } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Document, Packer, Paragraph, TextRun, HeadingLevel } from 'docx';
+import { saveAs } from 'file-saver';
 
 interface Props {
   inputs: UserInputs;
@@ -19,6 +23,53 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
     setTimeout(() => { w?.print(); URL.revokeObjectURL(url); }, 500);
   };
 
+  const handleDownloadWord = async () => {
+    const doc = new Document({
+      sections: [{
+        children: [
+          new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: '🛠 BuildSmart: Tech Stack Report', bold: true })] }),
+          new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Input Summary')] }),
+          new Paragraph({ children: [new TextRun(`Domain: ${inputs.domain} | Complexity: ${inputs.complexity} | Team: ${inputs.teamSize}`)] }),
+          new Paragraph({ children: [new TextRun(`Tools: ${inputs.knownTools.join(', ') || 'None'} | Time: ${inputs.timeAvailability}`)] }),
+          new Paragraph({ children: [new TextRun(`Goal: ${inputs.learningObjective} | Deploy: ${inputs.deployment}`)] }),
+          new Paragraph({ children: [] }),
+          new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Recommended Tech Stack')] }),
+          ...result.techStack.flatMap(t => [
+            new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(`${t.icon} ${t.category}`)] }),
+            new Paragraph({ children: [new TextRun({ text: `Technologies: ${t.technologies.join(', ')}`, bold: true })] }),
+            new Paragraph({ children: [new TextRun(t.explanation)] }),
+            new Paragraph({ children: [] }),
+          ]),
+          new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Project Ideas')] }),
+          ...result.projectIdeas.flatMap(p => [
+            new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(p.title)] }),
+            new Paragraph({ children: [new TextRun(p.description)] }),
+            new Paragraph({ children: [new TextRun({ text: `Stack: ${p.suggestedStack.join(', ')}`, italics: true })] }),
+            new Paragraph({ children: [] }),
+          ]),
+          ...(result.warnings.length > 0 ? [
+            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('⚠️ Warnings')] }),
+            ...result.warnings.flatMap(w => [
+              new Paragraph({ children: [new TextRun({ text: w.title, bold: true })] }),
+              new Paragraph({ children: [new TextRun(w.description)] }),
+              new Paragraph({ children: [] }),
+            ]),
+          ] : []),
+          ...(result.tips.length > 0 ? [
+            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('💡 Tips')] }),
+            ...result.tips.flatMap(t => [
+              new Paragraph({ children: [new TextRun({ text: t.title, bold: true })] }),
+              new Paragraph({ children: [new TextRun(t.description)] }),
+              new Paragraph({ children: [] }),
+            ]),
+          ] : []),
+        ]
+      }]
+    });
+    const blob = await Packer.toBlob(doc);
+    saveAs(blob, 'BuildSmart-Report.docx');
+  };
+
   return (
     <div className="w-full max-w-4xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Header */}
@@ -29,7 +80,19 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={onReset}><ArrowLeft className="w-4 h-4 mr-1" /> New Report</Button>
-          <Button onClick={handleDownloadPDF} className="gradient-primary border-0"><Download className="w-4 h-4 mr-1" /> Export</Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button className="gradient-primary border-0"><Download className="w-4 h-4 mr-1" /> Export</Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={handleDownloadPDF}>
+                <FileText className="w-4 h-4 mr-2" /> Export as PDF
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleDownloadWord}>
+                <FileType className="w-4 h-4 mr-2" /> Export as Word
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 
