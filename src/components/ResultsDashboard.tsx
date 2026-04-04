@@ -131,7 +131,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {result.techStack.map(tech => (
             <Card key={tech.category} className="glass-card p-5 hover:shadow-xl transition-shadow">
-              <div className="text-2xl mb-2">{tech.icon}</div>
+              <div className="text-2xl mb-2 text-primary">{tech.icon}</div>
               <h3 className="font-semibold text-sm text-muted-foreground">{tech.category}</h3>
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {tech.technologies.map(t => <Badge key={t} className="gradient-primary border-0 text-xs">{t}</Badge>)}
