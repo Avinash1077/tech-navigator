@@ -48,7 +48,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
             new Paragraph({ children: [] }),
           ]),
           ...(result.warnings.length > 0 ? [
-            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('⚠️ Warnings')] }),
+            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Warnings')] }),
             ...result.warnings.flatMap(w => [
               new Paragraph({ children: [new TextRun({ text: w.title, bold: true })] }),
               new Paragraph({ children: [new TextRun(w.description)] }),
