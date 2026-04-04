@@ -35,7 +35,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
           new Paragraph({ children: [] }),
           new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Recommended Tech Stack')] }),
           ...result.techStack.flatMap(t => [
-            new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(`${t.icon} ${t.category}`)] }),
+            new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(`${t.category}`)] }),
             new Paragraph({ children: [new TextRun({ text: `Technologies: ${t.technologies.join(', ')}`, bold: true })] }),
             new Paragraph({ children: [new TextRun(t.explanation)] }),
             new Paragraph({ children: [] }),
@@ -208,11 +208,11 @@ h1{color:#3b5bdb;border-bottom:2px solid #3b5bdb;padding-bottom:8px}h2{color:#5b
 <p><strong>Domain:</strong> ${inputs.domain} | <strong>Complexity:</strong> ${inputs.complexity} | <strong>Team:</strong> ${inputs.teamSize}</p>
 <p><strong>Tools:</strong> ${inputs.knownTools.join(', ') || 'None'} | <strong>Time:</strong> ${inputs.timeAvailability}</p>
 <p><strong>Goal:</strong> ${inputs.learningObjective} | <strong>Deploy:</strong> ${inputs.deployment}</p></div>
-<h2>Recommended Tech Stack</h2>${result.techStack.map(t => `<div class="card"><strong>${t.icon} ${t.category}</strong><br/>
+<h2>Recommended Tech Stack</h2>${result.techStack.map(t => `<div class="card"><strong>${t.category}</strong><br/>
 ${t.technologies.map(x => `<span class="badge">${x}</span>`).join(' ')}<br/><small>${t.explanation}</small></div>`).join('')}
 <h2>Project Ideas</h2>${result.projectIdeas.map(p => `<div class="card"><strong>${p.title}</strong><br/><small>${p.description}</small><br/>
 Stack: ${p.suggestedStack.map(s => `<span class="badge">${s}</span>`).join(' ')}</div>`).join('')}
-${result.warnings.length ? `<h2>⚠️ Warnings</h2>${result.warnings.map(w => `<div class="warn"><strong>${w.title}</strong><br/><small>${w.description}</small></div>`).join('')}` : ''}
-${result.tips.length ? `<h2>💡 Tips</h2>${result.tips.map(t => `<div class="card"><strong>${t.title}</strong><br/><small>${t.description}</small></div>`).join('')}` : ''}
+${result.warnings.length ? `<h2>Warnings</h2>${result.warnings.map(w => `<div class="warn"><strong>${w.title}</strong><br/><small>${w.description}</small></div>`).join('')}` : ''}
+${result.tips.length ? `<h2>Tips</h2>${result.tips.map(t => `<div class="card"><strong>${t.title}</strong><br/><small>${t.description}</small></div>`).join('')}` : ''}
 </body></html>`;
 }
