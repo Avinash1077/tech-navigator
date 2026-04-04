@@ -27,7 +27,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
     const doc = new Document({
       sections: [{
         children: [
-          new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: '🛠 BuildSmart: Tech Stack Report', bold: true })] }),
+          new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: 'BuildSmart: Tech Stack Report', bold: true })] }),
           new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Input Summary')] }),
           new Paragraph({ children: [new TextRun(`Domain: ${inputs.domain} | Complexity: ${inputs.complexity} | Team: ${inputs.teamSize}`)] }),
           new Paragraph({ children: [new TextRun(`Tools: ${inputs.knownTools.join(', ') || 'None'} | Time: ${inputs.timeAvailability}`)] }),
@@ -35,7 +35,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
           new Paragraph({ children: [] }),
           new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Recommended Tech Stack')] }),
           ...result.techStack.flatMap(t => [
-            new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(`${t.icon} ${t.category}`)] }),
+            new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(`${t.category}`)] }),
             new Paragraph({ children: [new TextRun({ text: `Technologies: ${t.technologies.join(', ')}`, bold: true })] }),
             new Paragraph({ children: [new TextRun(t.explanation)] }),
             new Paragraph({ children: [] }),
@@ -48,7 +48,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
             new Paragraph({ children: [] }),
           ]),
           ...(result.warnings.length > 0 ? [
-            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('⚠️ Warnings')] }),
+            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Warnings')] }),
             ...result.warnings.flatMap(w => [
               new Paragraph({ children: [new TextRun({ text: w.title, bold: true })] }),
               new Paragraph({ children: [new TextRun(w.description)] }),
@@ -56,7 +56,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
             ]),
           ] : []),
           ...(result.tips.length > 0 ? [
-            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('💡 Tips')] }),
+            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Tips')] }),
             ...result.tips.flatMap(t => [
               new Paragraph({ children: [new TextRun({ text: t.title, bold: true })] }),
               new Paragraph({ children: [new TextRun(t.description)] }),
@@ -131,7 +131,6 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {result.techStack.map(tech => (
             <Card key={tech.category} className="glass-card p-5 hover:shadow-xl transition-shadow">
-              <div className="text-2xl mb-2">{tech.icon}</div>
               <h3 className="font-semibold text-sm text-muted-foreground">{tech.category}</h3>
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {tech.technologies.map(t => <Badge key={t} className="gradient-primary border-0 text-xs">{t}</Badge>)}
@@ -182,7 +181,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
       {/* Tips */}
       {result.tips.length > 0 && (
         <div>
-          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">💡 Personalized Tips</h2>
+          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">Personalized Tips</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {result.tips.map((tip, i) => (
               <Card key={i} className="glass-card p-5">
@@ -204,16 +203,16 @@ h1{color:#3b5bdb;border-bottom:2px solid #3b5bdb;padding-bottom:8px}h2{color:#5b
 .card{border:1px solid #e0e0e0;border-radius:8px;padding:16px;margin:8px 0}
 .badge{display:inline-block;background:#eef;color:#3b5bdb;padding:2px 8px;border-radius:12px;font-size:12px;margin:2px}
 .warn{border-left:4px solid #e74c3c;padding-left:12px;margin:8px 0}</style></head><body>
-<h1>🛠 BuildSmart: Tech Stack Report</h1>
+<h1>BuildSmart: Tech Stack Report</h1>
 <h2>Input Summary</h2><div class="card">
 <p><strong>Domain:</strong> ${inputs.domain} | <strong>Complexity:</strong> ${inputs.complexity} | <strong>Team:</strong> ${inputs.teamSize}</p>
 <p><strong>Tools:</strong> ${inputs.knownTools.join(', ') || 'None'} | <strong>Time:</strong> ${inputs.timeAvailability}</p>
 <p><strong>Goal:</strong> ${inputs.learningObjective} | <strong>Deploy:</strong> ${inputs.deployment}</p></div>
-<h2>Recommended Tech Stack</h2>${result.techStack.map(t => `<div class="card"><strong>${t.icon} ${t.category}</strong><br/>
+<h2>Recommended Tech Stack</h2>${result.techStack.map(t => `<div class="card"><strong>${t.category}</strong><br/>
 ${t.technologies.map(x => `<span class="badge">${x}</span>`).join(' ')}<br/><small>${t.explanation}</small></div>`).join('')}
 <h2>Project Ideas</h2>${result.projectIdeas.map(p => `<div class="card"><strong>${p.title}</strong><br/><small>${p.description}</small><br/>
 Stack: ${p.suggestedStack.map(s => `<span class="badge">${s}</span>`).join(' ')}</div>`).join('')}
-${result.warnings.length ? `<h2>⚠️ Warnings</h2>${result.warnings.map(w => `<div class="warn"><strong>${w.title}</strong><br/><small>${w.description}</small></div>`).join('')}` : ''}
-${result.tips.length ? `<h2>💡 Tips</h2>${result.tips.map(t => `<div class="card"><strong>${t.title}</strong><br/><small>${t.description}</small></div>`).join('')}` : ''}
+${result.warnings.length ? `<h2>Warnings</h2>${result.warnings.map(w => `<div class="warn"><strong>${w.title}</strong><br/><small>${w.description}</small></div>`).join('')}` : ''}
+${result.tips.length ? `<h2>Tips</h2>${result.tips.map(t => `<div class="card"><strong>${t.title}</strong><br/><small>${t.description}</small></div>`).join('')}` : ''}
 </body></html>`;
 }

@@ -18,7 +18,7 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
     const hasReact = knownTools.includes('React');
     stack.push({
       category: 'Frontend',
-      icon: '🎨',
+      icon: '',
       technologies: hasReact ? ['React', 'Streamlit', 'Tailwind CSS'] : ['Streamlit', 'Gradio'],
       explanation: hasReact
         ? 'React for rich UIs combined with Streamlit for rapid ML prototyping and data visualization.'
@@ -27,7 +27,7 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
   } else if (['Mobile App'].includes(domain)) {
     stack.push({
       category: 'Frontend',
-      icon: '🎨',
+      icon: '',
       technologies: knownTools.includes('React') ? ['React Native', 'Expo'] : ['Flutter', 'Dart'],
       explanation: knownTools.includes('React')
         ? 'React Native leverages your React skills for cross-platform mobile apps with Expo for fast iteration.'
@@ -36,7 +36,7 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
   } else if (domain === 'Game Development') {
     stack.push({
       category: 'Frontend',
-      icon: '🎨',
+      icon: '',
       technologies: complexity === 'Beginner' ? ['Phaser.js', 'HTML5 Canvas'] : ['Unity', 'C#'],
       explanation: complexity === 'Beginner'
         ? 'Phaser.js is perfect for 2D web games with a gentle learning curve.'
@@ -48,7 +48,7 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
                knownTools.includes('Angular') ? 'Angular' : 'React';
     stack.push({
       category: 'Frontend',
-      icon: '🎨',
+      icon: '',
       technologies: [fw, 'Tailwind CSS', complexity === 'Advanced' ? 'Next.js' : 'Vite'],
       explanation: `${fw} paired with Tailwind CSS for rapid, responsive UI development. ${complexity === 'Advanced' ? 'Next.js adds SSR and API routes.' : 'Vite provides lightning-fast development builds.'}`,
     });
@@ -58,14 +58,14 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
   if (['AI/ML', 'Data Science'].includes(domain)) {
     stack.push({
       category: 'Backend',
-      icon: '⚙️',
+      icon: '',
       technologies: ['FastAPI', 'Python', knownTools.includes('TensorFlow') ? 'TensorFlow Serving' : 'MLflow'],
       explanation: 'FastAPI is the fastest Python web framework, ideal for serving ML models with automatic API documentation.',
     });
   } else if (domain === 'IoT') {
     stack.push({
       category: 'Backend',
-      icon: '⚙️',
+      icon: '',
       technologies: ['Node.js', 'MQTT.js', 'Express'],
       explanation: 'Node.js excels at handling real-time IoT data streams with event-driven architecture.',
     });
@@ -74,7 +74,7 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
     const hasNode = knownTools.includes('Node.js');
     stack.push({
       category: 'Backend',
-      icon: '⚙️',
+      icon: '',
       technologies: hasPython ? ['FastAPI', 'Python'] : hasNode ? ['Express', 'Node.js'] : ['FastAPI', 'Python'],
       explanation: hasPython
         ? 'FastAPI leverages your Python skills with async support and auto-generated docs.'
@@ -86,21 +86,21 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
   if (domain === 'Data Science' || inputs.dataAvailability === 'Yes') {
     stack.push({
       category: 'Database',
-      icon: '🗄️',
+      icon: '',
       technologies: ['PostgreSQL', complexity === 'Beginner' ? 'SQLite' : 'Redis', 'Pandas'],
       explanation: 'PostgreSQL handles complex queries; SQLite/Redis for caching. Pandas for data manipulation.',
     });
   } else if (domain === 'Blockchain') {
     stack.push({
       category: 'Database',
-      icon: '🗄️',
+      icon: '',
       technologies: ['IPFS', 'MongoDB', 'LevelDB'],
       explanation: 'Decentralized storage with IPFS, MongoDB for off-chain data, LevelDB for blockchain state.',
     });
   } else {
     stack.push({
       category: 'Database',
-      icon: '🗄️',
+      icon: '',
       technologies: complexity === 'Beginner' ? ['SQLite', 'Firebase'] : ['PostgreSQL', 'Redis'],
       explanation: complexity === 'Beginner'
         ? 'SQLite requires zero setup; Firebase adds real-time sync and auth.'
@@ -116,7 +116,7 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
   else devTools.push('Postman');
   stack.push({
     category: 'Development Tools',
-    icon: '🛠️',
+    icon: '',
     technologies: devTools,
     explanation: 'Essential developer toolkit for version control, testing, and productivity.',
   });
@@ -125,14 +125,14 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
   if (deployment === 'Local') {
     stack.push({
       category: 'Hosting',
-      icon: '☁️',
+      icon: '',
       technologies: ['Docker', 'localhost', 'ngrok'],
       explanation: 'Local development with Docker for consistency and ngrok for temporary sharing.',
     });
   } else if (deployment === 'Production') {
     stack.push({
       category: 'Hosting',
-      icon: '☁️',
+      icon: '',
       technologies: ['AWS', 'Vercel', 'Docker', 'Cloudflare'],
       explanation: 'Production-grade hosting with AWS for scalability, Vercel for frontend, Cloudflare for CDN.',
     });
@@ -140,14 +140,14 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
     if (['AI/ML', 'Data Science'].includes(domain)) {
       stack.push({
         category: 'Hosting',
-        icon: '☁️',
+        icon: '',
         technologies: ['Hugging Face Spaces', 'GitHub Pages', 'Streamlit Cloud'],
         explanation: 'Free hosting platforms perfect for ML demos and academic projects.',
       });
     } else {
       stack.push({
         category: 'Hosting',
-        icon: '☁️',
+        icon: '',
         technologies: ['Vercel', 'Netlify', 'Railway'],
         explanation: 'Free-tier hosting with automatic deployments from Git repositories.',
       });
@@ -232,27 +232,27 @@ function generateTips(inputs: UserInputs): Tip[] {
   const { timeAvailability, learningObjective, complexity, teamSize } = inputs;
 
   if (timeAvailability === '1-2 hrs') {
-    tips.push({ title: '⏰ Time Management', description: 'With limited daily time, use the Pomodoro technique (25-min focused sprints). Break your project into micro-tasks you can complete in single sessions.' });
+    tips.push({ title: 'Time Management', description: 'With limited daily time, use the Pomodoro technique (25-min focused sprints). Break your project into micro-tasks you can complete in single sessions.' });
   } else if (timeAvailability === '6+ hrs') {
-    tips.push({ title: '🎯 Avoid Burnout', description: 'With 6+ hours available, take regular breaks. Use the 52-17 rule: 52 minutes of work, 17 minutes of rest.' });
+    tips.push({ title: 'Avoid Burnout', description: 'With 6+ hours available, take regular breaks. Use the 52-17 rule: 52 minutes of work, 17 minutes of rest.' });
   }
 
   if (learningObjective === 'Job-ready') {
-    tips.push({ title: '💼 Portfolio Focus', description: 'Document your project thoroughly on GitHub with a polished README, screenshots, and live demo link. Recruiters look for this.' });
-    tips.push({ title: '📝 Resume Ready', description: 'Frame your project in terms of impact: "Reduced X by Y%" or "Served Z users". Quantify wherever possible.' });
+    tips.push({ title: 'Portfolio Focus', description: 'Document your project thoroughly on GitHub with a polished README, screenshots, and live demo link. Recruiters look for this.' });
+    tips.push({ title: 'Resume Ready', description: 'Frame your project in terms of impact: "Reduced X by Y%" or "Served Z users". Quantify wherever possible.' });
   } else if (learningObjective === 'Research paper') {
-    tips.push({ title: '📚 Literature Review', description: 'Start with a thorough literature review on Google Scholar. Document your novel contribution clearly and maintain experiment logs.' });
-    tips.push({ title: '📊 Reproducibility', description: 'Use version control for code AND data. Document your methodology, hyperparameters, and environment setup for reproducibility.' });
+    tips.push({ title: 'Literature Review', description: 'Start with a thorough literature review on Google Scholar. Document your novel contribution clearly and maintain experiment logs.' });
+    tips.push({ title: 'Reproducibility', description: 'Use version control for code AND data. Document your methodology, hyperparameters, and environment setup for reproducibility.' });
   } else {
-    tips.push({ title: '🚀 MVP First', description: 'Build the minimum viable prototype first. Get user feedback early and iterate. Don\'t aim for perfection in v1.' });
+    tips.push({ title: 'MVP First', description: 'Build the minimum viable prototype first. Get user feedback early and iterate. Don\'t aim for perfection in v1.' });
   }
 
   if (teamSize !== '1') {
-    tips.push({ title: '🤝 Team Collaboration', description: 'Set up Git branching strategy (GitFlow or trunk-based). Use pull requests for code review and maintain a shared project board.' });
+    tips.push({ title: 'Team Collaboration', description: 'Set up Git branching strategy (GitFlow or trunk-based). Use pull requests for code review and maintain a shared project board.' });
   }
 
   if (complexity === 'Beginner') {
-    tips.push({ title: '📖 Learn by Doing', description: 'Follow official tutorials first, then modify them. Don\'t just copy — understand each line. Build muscle memory through repetition.' });
+    tips.push({ title: 'Learn by Doing', description: 'Follow official tutorials first, then modify them. Don\'t just copy — understand each line. Build muscle memory through repetition.' });
   }
 
   return tips.slice(0, 4);
