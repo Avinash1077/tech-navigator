@@ -203,7 +203,7 @@ h1{color:#3b5bdb;border-bottom:2px solid #3b5bdb;padding-bottom:8px}h2{color:#5b
 .card{border:1px solid #e0e0e0;border-radius:8px;padding:16px;margin:8px 0}
 .badge{display:inline-block;background:#eef;color:#3b5bdb;padding:2px 8px;border-radius:12px;font-size:12px;margin:2px}
 .warn{border-left:4px solid #e74c3c;padding-left:12px;margin:8px 0}</style></head><body>
-<h1>🛠 BuildSmart: Tech Stack Report</h1>
+<h1>BuildSmart: Tech Stack Report</h1>
 <h2>Input Summary</h2><div class="card">
 <p><strong>Domain:</strong> ${inputs.domain} | <strong>Complexity:</strong> ${inputs.complexity} | <strong>Team:</strong> ${inputs.teamSize}</p>
 <p><strong>Tools:</strong> ${inputs.knownTools.join(', ') || 'None'} | <strong>Time:</strong> ${inputs.timeAvailability}</p>
