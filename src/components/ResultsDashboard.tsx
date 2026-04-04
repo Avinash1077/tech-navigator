@@ -181,7 +181,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
       {/* Tips */}
       {result.tips.length > 0 && (
         <div>
-          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">💡 Personalized Tips</h2>
+          <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">Personalized Tips</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {result.tips.map((tip, i) => (
               <Card key={i} className="glass-card p-5">
