@@ -27,7 +27,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
     const doc = new Document({
       sections: [{
         children: [
-          new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: '🛠 BuildSmart: Tech Stack Report', bold: true })] }),
+          new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: 'BuildSmart: Tech Stack Report', bold: true })] }),
           new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Input Summary')] }),
           new Paragraph({ children: [new TextRun(`Domain: ${inputs.domain} | Complexity: ${inputs.complexity} | Team: ${inputs.teamSize}`)] }),
           new Paragraph({ children: [new TextRun(`Tools: ${inputs.knownTools.join(', ') || 'None'} | Time: ${inputs.timeAvailability}`)] }),
