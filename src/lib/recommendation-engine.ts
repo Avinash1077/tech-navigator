@@ -18,7 +18,7 @@ function generateTechStack(inputs: UserInputs): TechRecommendation[] {
     const hasReact = knownTools.includes('React');
     stack.push({
       category: 'Frontend',
-      icon: '🎨',
+      icon: '',
       technologies: hasReact ? ['React', 'Streamlit', 'Tailwind CSS'] : ['Streamlit', 'Gradio'],
       explanation: hasReact
         ? 'React for rich UIs combined with Streamlit for rapid ML prototyping and data visualization.'
