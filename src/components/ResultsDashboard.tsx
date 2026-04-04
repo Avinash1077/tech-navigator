@@ -56,7 +56,7 @@ export default function ResultsDashboard({ inputs, result, onReset }: Props) {
             ]),
           ] : []),
           ...(result.tips.length > 0 ? [
-            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('💡 Tips')] }),
+            new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun('Tips')] }),
             ...result.tips.flatMap(t => [
               new Paragraph({ children: [new TextRun({ text: t.title, bold: true })] }),
               new Paragraph({ children: [new TextRun(t.description)] }),
